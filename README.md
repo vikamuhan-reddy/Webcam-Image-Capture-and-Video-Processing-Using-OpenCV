@@ -1,71 +1,101 @@
 # Image Capture and Video Processing Using OpenCV
 
----
-
 ## Aim
 
-To write a Python program using OpenCV to capture an image from the webcam and perform the following operations:
+To capture an image from a webcam and perform the following operations
+using OpenCV:
 
-1. Write the frame as a JPG file  
-2. Display the video  
-3. Display the video by resizing the window  
-4. Rotate and display the video  
+1.  Capture and save an image as a JPG file.
+2.  Display a frame from the original video.
+3.  Resize and display the frame.
+4.  Rotate and display the frame by 90° clockwise.
 
----
+## Software Used
 
-## 🛠️ Software Used
+-   Python 3
+-   Jupyter Notebook / VS Code
+-   OpenCV (`cv2`)
+-   Matplotlib
 
-- Anaconda – Python 3.7  
-- Jupyter Notebook / VS Code  
-- OpenCV (`cv2`)  
+## Algorithm
 
----
+1.  Import the required libraries.
+2.  Initialize the webcam using `cv2.VideoCapture(0)`.
+3.  Capture a frame and save it as a JPG file using `cv2.imwrite()`.
+4.  Capture frames from the webcam and display the original frame.
+5.  Resize the frame using `cv2.resize()` and display it.
+6.  Rotate the frame using `cv2.rotate()` and display it.
+7.  Release the webcam using `cap.release()`.
 
-## ⚙️ Algorithm
+## Program
 
-### Step 1:
-Import the required libraries and initialize the webcam using `cv2.VideoCapture()`.
+``` python
+import cv2
+import matplotlib.pyplot as plt
+import time
 
-### Step 2:
-Capture frames continuously from the webcam.
+# i) Capture image as JPG
 
-### Step 3:
-Save a frame as a JPG image using `cv2.imwrite()`.
+cap = cv2.VideoCapture(0)
+ret, frame = cap.read()
+cap.release()
 
-### Step 4:
-Display the live video stream using `cv2.imshow()`.
+if ret:
+    cv2.imwrite("captured_frame.jpg", frame)
 
-### Step 5:
-Resize the frame and rotate it using OpenCV functions, then display the processed frames.
+    plt.imshow(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    plt.title("Captured Image")
+    plt.axis("off")
+    plt.show()
 
----
 
-## 💻 Program
+# ii) Display original video
 
-### Developed By:
-**Name:** ____________________________  
+cap = cv2.VideoCapture(0)
 
-### Register No:
-____________________________  
+for i in range(50):
+    ret, frame = cap.read()
+    if not ret:
+        break
+    time.sleep(0.05)
 
----
+cap.release()
+
+if ret:
+    plt.imshow(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+    plt.title("Original Video")
+    plt.axis("off")
+    plt.show()
+
+
+# iii) Resize video
+
+resized = cv2.resize(frame, (100, 150))
+
+plt.imshow(cv2.cvtColor(resized, cv2.COLOR_BGR2RGB))
+plt.title("Resized Video")
+plt.axis("off")
+plt.show()
+
+
+# iv) Rotate video
+
+rotated = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
+
+plt.imshow(cv2.cvtColor(rotated, cv2.COLOR_BGR2RGB))
+plt.title("Rotated Video")
+plt.axis("off")
+plt.show()
+```
 
 ## Output
 
-### i) Write the frame as JPG image
-Captured image is saved as `captured_image.jpg`
+<img width="478" height="651" alt="image" src="https://github.com/user-attachments/assets/afe959d7-cb23-46c3-974b-1388fba544d0" />
+<img width="313" height="696" alt="image" src="https://github.com/user-attachments/assets/7349f594-db82-4df4-b367-13cdf6460e28" />
 
-### ii) Display the video
-Live webcam video is displayed
-
-### iii) Display the video by resizing the window
-Video is shown in resized resolution (640 × 480)
-
-### iv) Rotate and display the video
-Video is displayed after rotation (90° clockwise)
-
----
 
 ## Result
 
-Thus, the image is successfully captured from the webcam and various video processing operations such as saving, displaying, resizing, and rotating are performed using OpenCV.
+Thus, an image was successfully captured and saved as a JPG file. The
+original, resized, and rotated frames were displayed using OpenCV and
+Matplotlib.
